@@ -7,12 +7,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// fake user
 const user = {
   id: 1,
   username: "admin",
   password: bcrypt.hashSync("123456", 10),
 };
 
+// LOGIN API
 app.post("/login", (req, res) => {
   const { username, password } = req.body;
 
@@ -35,6 +37,7 @@ app.post("/login", (req, res) => {
   res.json({ message: "Login successful", token });
 });
 
+// PROTECTED ROUTE
 app.get("/profile", (req, res) => {
   const authHeader = req.headers["authorization"];
 
@@ -52,6 +55,7 @@ app.get("/profile", (req, res) => {
   }
 });
 
+// SERVER
 app.listen(3000, () => {
-  console.log("Server running on port 3000");
+  console.log("Server running on http://localhost:3000");
 });
